@@ -8,9 +8,16 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Return the entry line after checking the contest gate rules."""
+    assert 1 <= len(line) <= 160, "line must fit the 160-character limit"
+    assert "\n" not in line, "entry must be exactly one line"
+    assert line.strip(), "entry must not be only white space"
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, "line must fit the 160-character limit"
-    assert "\n" not in LINE, "entry must be exactly one line"
+    validate(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
